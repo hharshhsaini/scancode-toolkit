@@ -376,7 +376,7 @@ class CycloneDxComponent:
             self.author = other.author
 
         if not self.copyright:
-            self.copyright = other.author
+            self.copyright = other.copyright
 
         if not self.description:
             self.description = other.description

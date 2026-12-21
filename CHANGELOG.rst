@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Preserve copyright notices when CycloneDX merges packages with the same purl.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5667
+
 v33.0.0 - 2026-10-30
 ------------------------
 

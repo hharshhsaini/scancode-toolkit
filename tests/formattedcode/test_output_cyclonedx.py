@@ -130,6 +130,20 @@ def test_can_encode_component():
     assert component.to_dict() == expected
 
 
+def test_merge_components_preserves_copyright_from_later_package():
+    first_package = dict(name='demo', version='1.0', purl='pkg:generic/demo@1.0')
+    later_package = dict(
+        first_package,
+        copyright='Copyright 2026 Example Corp.',
+        parties=[{'role': 'author', 'name': 'Example Author'}],
+    )
+
+    component, = CycloneDxComponent.from_packages([first_package, later_package])
+
+    assert component.author == 'Example Author'
+    assert component.copyright == 'Copyright 2026 Example Corp.'
+
+
 def test_get_author_from_parties():
     parties = [
         {'type': 'person', 'role': 'author', 'name': 'author a'},
